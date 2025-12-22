@@ -109,15 +109,22 @@ class ALiYunOSS
 
     /**
      * @param string $objectPath
+     * @param string $method
+     * @param array|null $options
      * @return string
      * @throws \OSS\Core\OssException
      */
-    public function getObjectSignUrl($objectPath)
+    public function getObjectSignUrl($objectPath, $method = 'GET', $options = null)
     {
+        if (empty($options)) {
+            $options = ["response-content-disposition"=>"inline"];
+        }
+
         return $this->ossInstance->signUrl($this->ossConfig->getBucketName(),
             $objectPath,
             $this->ossConfig->getSignTimeout(),
-            'GET',["response-content-disposition"=>"inline"]);
+            $method,
+            $options);
     }
 
     /**
@@ -167,14 +174,18 @@ class ALiYunOSS
     /**
      * 获取授权访问的url，比如获取视频文件路径，播放视频
      * @param string $objectPath
+     * @param string $method
+     * @param array|null $options
      * @return string
      * @throws OssException
      */
-    public function getSignUrl($objectPath)
+    public function getSignUrl($objectPath, $method = 'GET', $options = null)
     {
         return $this->ossInstance->signUrl($this->ossConfig->getBucketName(),
             $objectPath,
-            $this->ossConfig->getSignTimeout());
+            $this->ossConfig->getSignTimeout(),
+            $method,
+            $options);
     }
 
     /**
